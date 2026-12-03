@@ -72,8 +72,8 @@ class AmityPostDetailPageViewModel: ObservableObject {
                 self.post = AmityPostModel(post: snapshot)
                 self.isPostDeleted = snapshot.isDeleted
                 
-                // If the post is mixed media post, display error state
-                if self.post?.dataType == "file" || self.post?.dataType == "audio" || self.post?.structureType == "mixed" {
+                // A post with media this UIKit cannot draw shows the error state
+                if AmityUIKitSupportedPostTypes.hasUnsupportedMedia(snapshot) {
                     self.isPostDeleted = true
                 }
                 

@@ -127,7 +127,7 @@ class AmityUserFeedComponentViewModel: ObservableObject {
                 self?.emptyFeedState = nil
                 let posts = collection.snapshots
                 
-                self?.posts = posts.filter { !$0.childrenPosts.contains { $0.dataType == "file" || $0.dataType == "audio" || $0.structureType == "mixed" } }
+                self?.posts = posts.filter { !AmityUIKitSupportedPostTypes.hasUnsupportedMedia($0) }
             }
         })
         

@@ -250,7 +250,7 @@ public class CommunityProfileViewModel: ObservableObject {
                 // The pin endpoint takes no type filter, so a pinned poll or
                 // livestream survives its module being switched off and reaches the
                 // feed as a header with nothing under it.
-                if let post = pinnedpost.post, !post.childrenPosts.contains(where: { $0.dataType == "file" }), !post.isDeleted,
+                if let post = pinnedpost.post, !AmityUIKitSupportedPostTypes.hasUnsupportedMedia(post), !post.isDeleted,
                    AmityUIKitSupportedPostTypes.allows(post) {
                     if pinnedpost.placement == AmityPinPlacement.announcement.rawValue {
                         self?.announcementPost = AmityPostModel(post: post)

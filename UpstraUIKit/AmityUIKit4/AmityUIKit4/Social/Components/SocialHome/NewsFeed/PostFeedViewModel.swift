@@ -346,7 +346,6 @@ extension PostFeedViewModel {
         // A post whose module is off is as unrenderable as one whose type this
         // UIKit never supported; neither endpoint above can exclude it for us.
         guard AmityUIKitSupportedPostTypes.allows(post) else { return false }
-        let filterCondition = !post.childrenPosts.contains { $0.dataType == "file" || $0.dataType == "audio" || $0.structureType == "mixed" }
-        return filterCondition
+        return !AmityUIKitSupportedPostTypes.hasUnsupportedMedia(post)
     }
 }

@@ -174,7 +174,7 @@ class AmityPendingPostPageViewModel: ObservableObject {
         feedCollection = feedManager.getPendingCommunityFeedPosts(communityId: community.communityId)
         feedCollection?.$snapshots
             .sink(receiveValue: { [weak self] posts in
-                self?.posts = posts.filter { !$0.childrenPosts.contains { $0.dataType == "file" || $0.dataType == "audio" || $0.structureType == "mixed" } }
+                self?.posts = posts.filter { !AmityUIKitSupportedPostTypes.hasUnsupportedMedia($0) }
                 self?.onChange?(posts.count)
             })
             .store(in: &cancellables)

@@ -23,18 +23,18 @@ let package = Package(
             dependencies: []),
         .binaryTarget(
                     name: "AmitySDK",
-                    url: "https://sdk.amity.co/sdk-release/ios-uikit-frameworks/4.34.0/AmitySDK.xcframework.zip",
-                    checksum: "81d30829046b96e56c51159306bfb348aa64fb2523a579e541bb8b3e69955821"
+                    url: "https://sdk.amity.co/sdk-release/ios-uikit-frameworks/4.35.0/AmitySDK.xcframework.zip",
+                    checksum: "801870366445ef22a3ebf5756b0bd1a4ab782b1e8e420fd7616d0140a914af54"
                 ),
         .binaryTarget(
                     name: "AmityLiveVideoBroadcastKit",
-                    url: "https://sdk.amity.co/sdk-release/ios-uikit-frameworks/4.34.0/AmityLiveVideoBroadcastKit.xcframework.zip",
-                    checksum: "ec5c29f852688f6340fa28bf865f68c06254168026b1801ba53fb33e5cc837ec"
+                    url: "https://sdk.amity.co/sdk-release/ios-uikit-frameworks/4.35.0/AmityLiveVideoBroadcastKit.xcframework.zip",
+                    checksum: "9b17af0d6d7713dcc2d6fa7b13e9b20c4e6ee2e40820610cd950ea5160d70fc9"
                 ),
         .binaryTarget(
                     name: "AmityVideoPlayerKit",
-                    url: "https://sdk.amity.co/sdk-release/ios-uikit-frameworks/4.34.0/AmityVideoPlayerKit.xcframework.zip",
-                    checksum: "6b515dfc1a5ad330f0df01deae868cff4d81cd674b96843295a99489ca823f39"
+                    url: "https://sdk.amity.co/sdk-release/ios-uikit-frameworks/4.35.0/AmityVideoPlayerKit.xcframework.zip",
+                    checksum: "00d6b14f65426dacb3211560d2f465577d50330147eaa01d22955c03ed58556a"
                 ),
         .binaryTarget(
                     name: "MobileVLCKit",

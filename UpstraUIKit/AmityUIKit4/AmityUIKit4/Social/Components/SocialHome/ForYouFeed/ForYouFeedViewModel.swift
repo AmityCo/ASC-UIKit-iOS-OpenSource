@@ -301,7 +301,7 @@ class ForYouFeedViewModel: ObservableObject {
     private func canRenderPost(post: AmityPost) -> Bool {
         guard !post.isDeleted else { return false }
         guard AmityUIKitSupportedPostTypes.allows(post) else { return false }
-        return !post.childrenPosts.contains { $0.dataType == "file" || $0.dataType == "audio" || $0.structureType == "mixed" }
+        return !AmityUIKitSupportedPostTypes.hasUnsupportedMedia(post)
     }
 
     // MARK: - Analytics

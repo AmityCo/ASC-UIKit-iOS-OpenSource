@@ -844,4 +844,22 @@ enum AmityUIKitSupportedPostTypes {
         if types.contains("event") { return on(.events) }
         return true
     }
+
+    /// Media this UIKit has no view for. A post carrying any of them would be
+    /// drawn as a header and an action row around an empty body, so it is
+    /// hidden instead. The Create post warning tells admins the same:
+    /// "The UI Kit also doesn't support audio, files, or GIFs."
+    private static let unsupportedMediaTypes: Set<String> = ["file", "audio", "gif", "mixed"]
+
+    /// Whether this post carries media this UIKit cannot draw.
+    ///
+    /// Reads the parent's `dataType` and `structureType` as well as the
+    /// children, for the same reason as `allows(_:)`: `childrenPosts` can be
+    /// empty on a live collection's first emission.
+    static func hasUnsupportedMedia(_ post: AmityPost) -> Bool {
+        var types = Set(post.childrenPosts.flatMap { [$0.dataType, $0.structureType] })
+        types.insert(post.dataType)
+        types.insert(post.structureType)
+        return !types.isDisjoint(with: unsupportedMediaTypes)
+    }
 }

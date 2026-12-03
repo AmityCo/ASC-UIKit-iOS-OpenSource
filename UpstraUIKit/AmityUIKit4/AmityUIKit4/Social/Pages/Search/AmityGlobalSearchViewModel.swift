@@ -138,7 +138,7 @@ public class AmityGlobalSearchViewModel: ObservableObject {
         }
         
         postCollection?.$snapshots.sink(receiveValue: { [weak self] posts in
-            self?.posts = posts.filter { !$0.childrenPosts.contains { $0.dataType == "file" || $0.dataType == "audio" || $0.structureType == "mixed" } }
+            self?.posts = posts.filter { !AmityUIKitSupportedPostTypes.hasUnsupportedMedia($0) }
         })
         .store(in: &collectionCancellables)
         
