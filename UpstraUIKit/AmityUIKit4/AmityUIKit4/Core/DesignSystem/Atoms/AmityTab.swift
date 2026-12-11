@@ -48,7 +48,7 @@ struct AmityTab: View {
     private let disabled: Bool
     private let loading: Bool
     private let onPress: () -> Void
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     init(variant: TabVariantEnum,
          label: String? = nil,
@@ -101,7 +101,7 @@ private struct AmityTabButtonStyle: ButtonStyle {
     let icon: AmityIcon.DesignSystem?
     let selected: Bool
     let loading: Bool
-    let viewConfig: AmityViewConfigController
+    @ObservedObject var viewConfig: AmityViewConfigController
 
     // Geometry (Tab spec). Pill hugs its content (fixed 40 height, r24, 12 h-padding). Width reserves
     // the SemiBold label size in every state (see pill()), so the Active/Default weight change doesn't

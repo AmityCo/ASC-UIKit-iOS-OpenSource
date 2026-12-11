@@ -19,6 +19,7 @@ public struct AmityMediaAttachmentComponent: AmityComponentView {
     
     @StateObject private var viewConfig: AmityViewConfigController
     @State private var showMaximumMediaAlert: Bool = false
+    @State private var showCameraDeniedAlert: Bool = false
     @State private var showCamera: (isShown: Bool, type: [UTType], source: UIImagePickerController.SourceType) = (false, [], .photoLibrary)
     @State private var showMediaPicker: (isShown: Bool, type: PHPickerFilter, source: UIImagePickerController.SourceType) = (false, .images, .photoLibrary)
     @StateObject private var pickerViewModel = ImageVideoPickerViewModel()
@@ -51,7 +52,13 @@ public struct AmityMediaAttachmentComponent: AmityComponentView {
                 pickerViewModel.reset()
 
                 showCamera.source = .camera
-                showCamera.isShown.toggle()
+                CameraPermission.request { granted in
+                    if granted {
+                        showCamera.isShown = true
+                    } else {
+                        showCameraDeniedAlert = true
+                    }
+                }
                 hideKeyboard()
             }
             .isHidden(viewConfig.isHidden(elementId: .cameraButton))
@@ -161,6 +168,7 @@ public struct AmityMediaAttachmentComponent: AmityComponentView {
             let typeString = currentType == .image ? "images" : "videoes"
             return Alert(title: Text(AmityLocalizedStringSet.Social.maxUploadLimitTitle.localizedString), message: Text(AmityLocalizedStringSet.Social.maxUploadLimitMessage.localized(arguments: typeString, typeString)), dismissButton: .cancel(Text("Close")))
         }
+        .cameraPermissionDeniedAlert(isPresented: $showCameraDeniedAlert)
         .fullScreenCover(isPresented: $showCamera.isShown) {
             ImageVideoCameraPicker(viewModel: pickerViewModel, mediaType: $showCamera.type, sourceType: $showCamera.source)
                 .ignoresSafeArea()

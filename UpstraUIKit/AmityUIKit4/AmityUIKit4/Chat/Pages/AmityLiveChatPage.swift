@@ -32,6 +32,7 @@ public struct AmityLiveChatPage: AmityPageView {
     
     public var body: some View {
         AmityModuleGateView(pageId: .liveChatPage) { gatedBody }
+            .updateTheme(with: viewConfig)
     }
 
     @ViewBuilder

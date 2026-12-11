@@ -106,6 +106,7 @@ final class AmityEditGroupProfileViewModel: ObservableObject {
 private enum EditGroupProfileAlert: Identifiable {
     case inappropriateImage
     case uploadFailed
+    case cameraDenied
 
     var id: Self { self }
 }
@@ -123,6 +124,7 @@ public struct AmityEditGroupProfilePage: AmityPageView {
     @State private var showImageSourceSheet = false
     @State private var showCamera = false
     @State private var showCameraPicker = false
+    @State private var openCameraAfterSheetDismiss: Bool = false
     @State private var activeAlert: EditGroupProfileAlert? = nil
 
     private let onSaved: (() -> Void)?
@@ -135,6 +137,19 @@ public struct AmityEditGroupProfilePage: AmityPageView {
 
     public var body: some View {
         AmityModuleGateView(pageId: .editGroupProfilePage) { gatedBody }
+            .updateTheme(with: viewConfig)
+    }
+
+    private func openCameraIfRequested() {
+        guard openCameraAfterSheetDismiss else { return }
+        openCameraAfterSheetDismiss = false
+        CameraPermission.request { granted in
+            if granted {
+                showCameraPicker = true
+            } else {
+                activeAlert = .cameraDenied
+            }
+        }
     }
 
     @ViewBuilder
@@ -172,14 +187,12 @@ public struct AmityEditGroupProfilePage: AmityPageView {
             activeAlert = error.isInappropriateImageUpload ? .inappropriateImage : .uploadFailed
             viewModel.pendingAvatarError = nil
         }
-        .bottomSheet(isShowing: $showImageSourceSheet, height: .contentSize, backgroundColor: Color(viewConfig.color(.surfaceSheetsBackgroundGeneral))) {
+        .bottomSheet(isShowing: $showImageSourceSheet, height: .contentSize, backgroundColor: Color(viewConfig.color(.surfaceSheetsBackgroundGeneral)), onDismiss: openCameraIfRequested) {
             VStack(spacing: 0) {
                 // Camera option
                 Button {
+                    openCameraAfterSheetDismiss = true
                     showImageSourceSheet = false
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                        showCameraPicker = true
-                    }
                 } label: {
                     HStack(spacing: 12) {
                         Image(AmityIcon.DesignSystem.cameraR.imageResource)
@@ -236,6 +249,8 @@ public struct AmityEditGroupProfilePage: AmityPageView {
                     message: Text(AmityLocalizedStringSet.Chat.uploadFailedMessage.localizedString),
                     dismissButton: .default(Text(AmityLocalizedStringSet.Chat.okButton.localizedString))
                 )
+            case .cameraDenied:
+                return CameraPermission.deniedAlert()
             }
         }
     }

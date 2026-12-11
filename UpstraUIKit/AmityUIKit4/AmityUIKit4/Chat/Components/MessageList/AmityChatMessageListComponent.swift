@@ -11,7 +11,7 @@ import UIKit
 
 private struct ChatDateSeparatorView: View {
     let label: String
-    let viewConfig: AmityViewConfigController
+    @ObservedObject var viewConfig: AmityViewConfigController
 
     var body: some View {
         HStack {

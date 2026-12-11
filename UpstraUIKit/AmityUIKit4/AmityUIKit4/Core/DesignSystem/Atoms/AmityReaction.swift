@@ -36,7 +36,7 @@ struct AmityReactionView: View {
     private let count: Int
     private let isActive: Bool
     private let context: ReactionContextEnum
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     init(variant: ReactionVariantEnum,
          images: [ImageResource],
@@ -117,7 +117,7 @@ struct AmityReactionPopover<Content: View>: View {
 
     private let surface: Surface
     private let content: Content
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     init(surface: Surface = .filled,
          viewConfig: AmityViewConfigController,

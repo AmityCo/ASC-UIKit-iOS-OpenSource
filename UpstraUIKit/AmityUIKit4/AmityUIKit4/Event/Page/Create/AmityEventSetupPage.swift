@@ -24,6 +24,8 @@ public struct AmityEventSetupPage: AmityPageView {
     
     // Avatar
     @StateObject private var imagePickerViewModel = ImageVideoPickerViewModel()
+    @State private var showCameraDeniedAlert: Bool = false
+    @State private var openCameraAfterSheetDismiss: Bool = false
     @State private var showImagePickerOptions: Bool = false
     @State private var showImagePicker: (isShown: Bool, mediaType: [UTType], sourceType: UIImagePickerController.SourceType) = (
         false, [UTType.image], .photoLibrary
@@ -182,16 +184,11 @@ public struct AmityEventSetupPage: AmityPageView {
             draft.avatar = newValue
             draft.isAvatarChanged = true
         })
-        .bottomSheet(isShowing: $showImagePickerOptions, height: .contentSize) {
+        .bottomSheet(isShowing: $showImagePickerOptions, height: .contentSize, onDismiss: openCameraIfRequested) {
             VStack(spacing: 0) {
                 BottomSheetItemView(icon: AmityIcon.cameraAttatchmentIcon.imageResource, text: AmityLocalizedStringSet.Social.eventSetupCamera.localizedString, iconBackground: .circular)
                     .onTapGesture {
-                        /// Delay opening picker view a bit to avoid conflicts of opening & closing fullScreenCover views
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                            showImagePicker.sourceType = .camera
-                            showImagePicker.isShown = true
-                        }
-                        
+                        openCameraAfterSheetDismiss = true
                         showImagePickerOptions.toggle()
                     }
                 
@@ -208,6 +205,7 @@ public struct AmityEventSetupPage: AmityPageView {
             }
             .padding(.bottom, 64)
         }
+        .cameraPermissionDeniedAlert(isPresented: $showCameraDeniedAlert)
         .fullScreenCover(isPresented: $showImagePicker.isShown) {
             ImageVideoCameraPicker(
                 viewModel: imagePickerViewModel, mediaType: $showImagePicker.mediaType,
@@ -223,6 +221,19 @@ public struct AmityEventSetupPage: AmityPageView {
         .updateTheme(with: viewConfig)
     }
     
+    private func openCameraIfRequested() {
+        guard openCameraAfterSheetDismiss else { return }
+        openCameraAfterSheetDismiss = false
+        CameraPermission.request { granted in
+            if granted {
+                showImagePicker.sourceType = .camera
+                showImagePicker.isShown = true
+            } else {
+                showCameraDeniedAlert = true
+            }
+        }
+    }
+
     @ViewBuilder
     var infoSection: some View {
         // Event Name

@@ -49,6 +49,7 @@ struct ContentReportSuccessView: View {
             .padding(16)
         }
         .background(Color(viewConfig.theme.backgroundColor))
+        .updateTheme(with: viewConfig)
     }
 }
 
@@ -93,5 +94,6 @@ struct ContentReportErrorView: View {
             .padding(16)
         }
         .background(Color(viewConfig.theme.backgroundColor))
+        .updateTheme(with: viewConfig)
     }
 }

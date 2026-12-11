@@ -52,7 +52,7 @@ struct AmityLoader: View {
     private let size: LoaderSizeEnum
     private let progress: Double
     private let onCancel: (() -> Void)?
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     init(variant: LoaderVariantEnum,
          size: LoaderSizeEnum = .lg,
@@ -105,7 +105,7 @@ struct AmityLoader: View {
 private struct SpinnerLoader: View {
 
     let boxSize: CGFloat
-    let viewConfig: AmityViewConfigController
+    @ObservedObject var viewConfig: AmityViewConfigController
 
     @State private var isSpinning = false
 
@@ -139,7 +139,7 @@ private struct UploadLoader: View {
     let boxSize: CGFloat
     let isLarge: Bool
     let progress: Double
-    let viewConfig: AmityViewConfigController
+    @ObservedObject var viewConfig: AmityViewConfigController
     let onCancel: (() -> Void)?
 
     @State private var isSpinning = false
@@ -225,7 +225,7 @@ private struct UploadLoader: View {
 /// token (see spec) — disc + glyph use general fallbacks. Glyph spins continuously.
 private struct RefresherLoader: View {
 
-    let viewConfig: AmityViewConfigController
+    @ObservedObject var viewConfig: AmityViewConfigController
 
     @State private var isSpinning = false
 

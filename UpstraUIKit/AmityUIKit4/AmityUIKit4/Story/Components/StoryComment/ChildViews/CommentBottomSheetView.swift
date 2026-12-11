@@ -152,7 +152,10 @@ class CommentBottomSheetViewModel: ObservableObject {
     @Published var hasDeletePermission: Bool = false
     
     private let commentManager = CommentManager()
-    
+
+    /// The story whose comments this sheet acts on. Used to update the story comment count.
+    var storyIdForCount: String?
+
     func checkDeletePermission(communityId: String?) {
         Task { @MainActor in
             hasDeletePermission = await CommentPermissionChecker.hasDeleteCommentPermission(communityId: communityId)
@@ -161,7 +164,15 @@ class CommentBottomSheetViewModel: ObservableObject {
     
     @MainActor
     func deleteComment(id: String) async throws {
+        let countStore = AmityStoryCommentCountStore.shared
+        let storyId = storyIdForCount
+        let storyCountBaseline = storyId.flatMap { countStore.baseline(for: $0) }
+
         try await commentManager.deleteComment(withId: id)
+
+        if let storyId, let storyCountBaseline {
+            countStore.onCommentCountChanged(storyId: storyId, baseline: storyCountBaseline, delta: -1)
+        }
     }
     
     @MainActor

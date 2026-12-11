@@ -44,7 +44,7 @@ struct AmityEmptyState: View {
     private let description: String?
     private let primaryAction: AmityEmptyStateAction?
     private let secondaryAction: AmityEmptyStateAction?
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     /// - Parameters:
     ///   - image: the illustration asset (`variant == .illustration`, rendered at 160×160 in its

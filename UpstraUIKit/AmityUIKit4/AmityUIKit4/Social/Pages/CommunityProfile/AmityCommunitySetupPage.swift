@@ -39,6 +39,8 @@ public struct AmityCommunitySetupPage: AmityPageView {
     
     /// Community Avatar data
     @State private var showBottomSheet: Bool = false
+    @State private var showCameraDeniedAlert: Bool = false
+    @State private var openCameraAfterSheetDismiss: Bool = false
     @State private var showImagePicker:
     (isShown: Bool, mediaType: [UTType], sourceType: UIImagePickerController.SourceType) = (
         false, [UTType.image], .photoLibrary
@@ -344,9 +346,10 @@ public struct AmityCommunitySetupPage: AmityPageView {
         .background(Color(viewConfig.theme.backgroundColor))
         .environmentObject(viewConfig)
         .ignoresSafeArea(.keyboard, edges: .bottom)
-        .bottomSheet(isShowing: $showBottomSheet, height: .fixed(180)) {
+        .bottomSheet(isShowing: $showBottomSheet, height: .fixed(180), onDismiss: openCameraIfRequested) {
             getBottomSheetView()
         }
+        .cameraPermissionDeniedAlert(isPresented: $showCameraDeniedAlert)
         .fullScreenCover(isPresented: $showImagePicker.isShown) {
             ImageVideoCameraPicker(
                 viewModel: imagePickerViewModel, mediaType: $showImagePicker.mediaType,
@@ -410,6 +413,19 @@ public struct AmityCommunitySetupPage: AmityPageView {
         }
     }
     
+    private func openCameraIfRequested() {
+        guard openCameraAfterSheetDismiss else { return }
+        openCameraAfterSheetDismiss = false
+        CameraPermission.request { granted in
+            if granted {
+                showImagePicker.sourceType = .camera
+                showImagePicker.isShown = true
+            } else {
+                showCameraDeniedAlert = true
+            }
+        }
+    }
+
     @ViewBuilder
     private func getAddCategoryView() -> some View {
         if draft.categories.isEmpty {
@@ -699,12 +715,7 @@ public struct AmityCommunitySetupPage: AmityPageView {
             getItemView(
                 image: cameraImage, title: cameraTitle,
                 onTapAction: {
-                    /// Delay opening picker view a bit to avoid conflicts of opening & closing fullScreenCover views
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                        showImagePicker.sourceType = .camera
-                        showImagePicker.isShown = true
-                    }
-                    
+                    openCameraAfterSheetDismiss = true
                     showBottomSheet.toggle()
                 })
             

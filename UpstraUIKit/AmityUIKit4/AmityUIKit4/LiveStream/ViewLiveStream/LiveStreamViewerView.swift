@@ -591,7 +591,7 @@ struct LiveStreamViewerView: View {
                 viewModel.watchMinuteTracker.pauseTracking()
             }
         }
-        .environmentObject(viewConfig)
+        .updateTheme(with: viewConfig)
     }
     
     // The livestream-specific error/unavailable screen. Shown when the stream is

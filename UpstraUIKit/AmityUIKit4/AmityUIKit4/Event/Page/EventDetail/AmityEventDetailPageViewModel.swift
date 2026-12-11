@@ -293,9 +293,9 @@ enum EventRSVPButtonState: String {
     var icon: ImageResource {
         switch self {
         case .going:
-            AmityIcon.checkMarkIcon.imageResource
+            AmityIcon.eventGoingIcon.imageResource
         case .notGoing:
-            AmityIcon.closeIcon.imageResource
+            AmityIcon.eventNotGoingIcon.imageResource
         case .unanswered:
             AmityIcon.eventRSVPBellIcon.imageResource
         case .none:

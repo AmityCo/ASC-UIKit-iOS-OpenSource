@@ -5,7 +5,6 @@
 
 import SwiftUI
 import UIKit
-import AVFoundation
 
 // MARK: - Camera selection payload
 
@@ -76,26 +75,6 @@ struct MessageCameraPickerView: UIViewControllerRepresentable {
         func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
             picker.dismiss(animated: true)
             onCaptured(nil)
-        }
-    }
-}
-
-// MARK: - Permission helper
-
-enum MessageCameraPermission {
-    static func request(_ completion: @escaping (Bool) -> Void) {
-        let status = AVCaptureDevice.authorizationStatus(for: .video)
-        switch status {
-        case .authorized:
-            completion(true)
-        case .notDetermined:
-            AVCaptureDevice.requestAccess(for: .video) { granted in
-                DispatchQueue.main.async { completion(granted) }
-            }
-        case .denied, .restricted:
-            completion(false)
-        @unknown default:
-            completion(false)
         }
     }
 }

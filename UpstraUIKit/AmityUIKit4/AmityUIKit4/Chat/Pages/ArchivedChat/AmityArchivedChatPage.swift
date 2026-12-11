@@ -25,6 +25,7 @@ public struct AmityArchivedChatPage: AmityPageView {
 
     public var body: some View {
         AmityModuleGateView(pageId: .archivedChatPage) { gatedBody }
+            .updateTheme(with: viewConfig)
     }
 
     @ViewBuilder

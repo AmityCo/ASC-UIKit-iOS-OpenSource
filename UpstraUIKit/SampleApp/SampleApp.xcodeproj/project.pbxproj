@@ -317,7 +317,7 @@
 			);
 			name = SampleApp;
 			packageProductDependencies = (
-				419803FFF5C1FE78CFD89487 /* SharedFrameworks */,
+				8276663DE923A0F3BB74EA55 /* SharedFrameworks */,
 			);
 			productName = SampleApp;
 			productReference = B78DA47524BED7D300EE902B /* SampleApp.app */;
@@ -394,7 +394,7 @@
 			mainGroup = B78DA46C24BED7D300EE902B;
 			packageReferences = (
 				92DBE89F2ACA98BB007D873C /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
-				68404B1834B94A7539D2CCF7 /* XCLocalSwiftPackageReference "SharedFrameworks" */,
+				589B3DEF520E715ED919A93D /* XCLocalSwiftPackageReference "SharedFrameworks" */,
 			);
 			productRefGroup = B78DA47624BED7D300EE902B /* Products */;
 			projectDirPath = "";
@@ -911,7 +911,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		68404B1834B94A7539D2CCF7 /* XCLocalSwiftPackageReference "SharedFrameworks" */ = {
+		589B3DEF520E715ED919A93D /* XCLocalSwiftPackageReference "SharedFrameworks" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../SharedFrameworks;
 		};
@@ -937,9 +937,9 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		419803FFF5C1FE78CFD89487 /* SharedFrameworks */ = {
+		8276663DE923A0F3BB74EA55 /* SharedFrameworks */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 68404B1834B94A7539D2CCF7 /* XCLocalSwiftPackageReference "SharedFrameworks" */;
+			package = 589B3DEF520E715ED919A93D /* XCLocalSwiftPackageReference "SharedFrameworks" */;
 			productName = SharedFrameworks;
 		};
 		92DBE8A32ACA98CF007D873C /* FirebaseCrashlytics */ = {

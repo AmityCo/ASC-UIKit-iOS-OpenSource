@@ -45,6 +45,7 @@ public struct AmityLivestreamPlayerPage: AmityPageView {
         
     public var body: some View {
         AmityModuleGateView(pageId: .livestreamPlayerPage) { gatedBody }
+            .updateTheme(with: viewConfig)
     }
 
     @ViewBuilder

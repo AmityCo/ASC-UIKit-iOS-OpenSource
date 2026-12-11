@@ -14,7 +14,7 @@ import ImageIO
 /// `video-play-s` glyph. Sizes: 40/24 in a message bubble, 24/16 in the
 /// composer reply banner.
 struct ChatVideoPlayDisc: View {
-    let viewConfig: AmityViewConfigController
+    @ObservedObject var viewConfig: AmityViewConfigController
     var diameter: CGFloat = 40
     var glyphSize: CGFloat = 24
 
@@ -38,7 +38,7 @@ struct ChatVideoPlayDisc: View {
 private struct MediaUploadingSpinner: View {
     /// 0...1 upload fraction. `nil` ⇒ indeterminate (spinning quarter-arc).
     var progress: Double? = nil
-    let viewConfig: AmityViewConfigController
+    @ObservedObject var viewConfig: AmityViewConfigController
 
     @State private var isAnimating = false
 

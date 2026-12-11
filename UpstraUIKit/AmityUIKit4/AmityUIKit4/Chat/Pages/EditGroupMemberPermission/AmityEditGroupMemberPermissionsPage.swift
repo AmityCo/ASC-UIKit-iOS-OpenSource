@@ -52,6 +52,7 @@ public struct AmityEditGroupMemberPermissionsPage: AmityPageView {
 
     public var body: some View {
         AmityModuleGateView(pageId: .editGroupMemberPermissionPage) { gatedBody }
+            .updateTheme(with: viewConfig)
     }
 
     @ViewBuilder

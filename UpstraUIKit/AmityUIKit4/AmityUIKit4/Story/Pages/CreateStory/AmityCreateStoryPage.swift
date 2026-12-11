@@ -164,7 +164,7 @@ public struct AmityCreateStoryPage: AmityPageView {
                 
                 SegmentedPickerView(titles: segmentedPickerTitles, currentIndex: $selectedPickerIndex)
                     .frame(width: 244, height: 44)
-                    .background(Color(AmityUIKitConfigController.shared.getTheme().baseColor))
+                    .background(Color(AmityFixedColor.shared.storySelectionBackground))
                     .clipShape(RoundedRectangle(cornerRadius: 24.0))
                     .padding([.bottom, .top], 16)
                 

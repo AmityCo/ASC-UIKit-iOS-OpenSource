@@ -26,6 +26,7 @@ public struct AmitySearchChannelPage: AmityPageView {
 
     public var body: some View {
         AmityModuleGateView(pageId: .searchChannelPage) { gatedBody }
+            .updateTheme(with: viewConfig)
     }
 
     @ViewBuilder

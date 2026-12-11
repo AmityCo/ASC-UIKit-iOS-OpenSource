@@ -50,7 +50,7 @@ public struct AmityDraftClipPage: AmityPageView {
         guard AmityUIKitConfigController.shared.isFeatureEnabled(AmityUIKitFeature.post) else {
             return AnyView(EmptyView())
         }
-        return AnyView(gatedBody)
+        return AnyView(gatedBody.updateTheme(with: viewConfig))
     }
 
     @ViewBuilder

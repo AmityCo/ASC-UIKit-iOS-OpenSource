@@ -31,7 +31,7 @@ struct AmityBanner: View {
     private let leading: AnyView?
     private let trailing: AnyView?
     private let isSkeleton: Bool
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     init(hierarchy: BannerHierarchyEnum = .default,
          header: String,

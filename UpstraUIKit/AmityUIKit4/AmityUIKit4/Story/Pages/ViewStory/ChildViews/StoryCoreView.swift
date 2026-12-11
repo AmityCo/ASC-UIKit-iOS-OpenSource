@@ -20,6 +20,7 @@ struct StoryCoreView: View, AmityViewIdentifiable {
     @ObservedObject var storyTarget: AmityStoryTargetModel
     @ObservedObject var storyPageViewModel: AmityViewStoryPageViewModel
     @StateObject private var viewModel: StoryCoreViewModel
+    @ObservedObject private var commentCountStore = AmityStoryCommentCountStore.shared
  
     @State private var muteVideo: Bool = false
     @State private var showRetryAlert: Bool = false
@@ -138,6 +139,7 @@ struct StoryCoreView: View, AmityViewIdentifiable {
             
             if value == false {
                 hideKeyboard()
+                storyTarget.refreshStories()
             }
         }
         .padding(.bottom, 25)
@@ -466,7 +468,7 @@ struct StoryCoreView: View, AmityViewIdentifiable {
                     .frame(width: 20, height: 16)
                     .padding(.leading, 10)
                     .padding(.trailing, 4)
-                Text(story.commentCount.formattedCountString)
+                Text(commentCountStore.displayCount(storyId: story.storyId, sdkCount: story.commentCount).formattedCountString)
                     .lineLimit(1)
                     .font(AmityTextStyle.body(.clear).getFont().monospacedDigit())
                     .foregroundColor(.white)

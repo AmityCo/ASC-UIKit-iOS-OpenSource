@@ -183,7 +183,7 @@ public struct AmityChatMessageComposeBar: AmityComponentView {
                                     } else if case .reply = currentAction, error.isAmityErrorCode(.itemNotFound) {
                                         errorMessage = AmityLocalizedStringSet.Chat.toastReplyParentDeleted.localizedString
                                     } else {
-                                        errorMessage = error.localizedDescription
+                                        errorMessage = AmityLocalizedStringSet.Chat.mediaFailedToSend.localizedString
                                     }
                                     chatPageViewModel.showToastMessage(message: errorMessage, style: .warning)
                                 }
@@ -280,7 +280,7 @@ public struct AmityChatMessageComposeBar: AmityComponentView {
                         if !error.isUploadCancelled {
                             let toast: String = error.isInappropriateImageUpload
                                 ? AmityLocalizedStringSet.Chat.EditGroupProfile.uploadFailedMessage.localizedString
-                                : error.localizedDescription
+                                : AmityLocalizedStringSet.Chat.mediaFailedToSend.localizedString
                             chatPageViewModel.showToastMessage(message: toast, style: .warning)
                         }
                     }
@@ -305,7 +305,7 @@ public struct AmityChatMessageComposeBar: AmityComponentView {
                         if !error.isUploadCancelled {
                             let toast: String = error.isInappropriateImageUpload
                                 ? AmityLocalizedStringSet.Chat.EditGroupProfile.uploadFailedMessage.localizedString
-                                : error.localizedDescription
+                                : AmityLocalizedStringSet.Chat.mediaFailedToSend.localizedString
                             chatPageViewModel.showToastMessage(message: toast, style: .warning)
                         }
                     }
@@ -328,16 +328,7 @@ public struct AmityChatMessageComposeBar: AmityComponentView {
                     dismissButton: .default(Text(AmityLocalizedStringSet.Chat.okButton.localizedString))
                 )
             case .cameraDenied:
-                return Alert(
-                    title: Text(AmityLocalizedStringSet.Chat.ComposerCamera.deniedTitle.localizedString),
-                    message: Text(AmityLocalizedStringSet.Chat.ComposerCamera.deniedMessage.localizedString),
-                    primaryButton: .default(Text(AmityLocalizedStringSet.Chat.ComposerCamera.openSettings.localizedString), action: {
-                        if let url = URL(string: UIApplication.openSettingsURLString) {
-                            UIApplication.shared.open(url)
-                        }
-                    }),
-                    secondaryButton: .cancel()
-                )
+                return CameraPermission.deniedAlert()
             }
         }
     }
@@ -357,7 +348,7 @@ public struct AmityChatMessageComposeBar: AmityComponentView {
                 label: AmityLocalizedStringSet.Chat.camera.localizedString
             ) {
                 showMediaSection = false
-                MessageCameraPermission.request { granted in
+                CameraPermission.request { granted in
                     if granted {
                         showingCameraPicker = true
                     } else {

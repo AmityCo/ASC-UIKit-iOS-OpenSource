@@ -84,6 +84,9 @@ class AmityViewStoryPageViewModel: ObservableObject {
     deinit {
         timer.upstream.connect().cancel()
         URLImageService.defaultImageService.inMemoryStore?.removeAllImages()
+        DispatchQueue.main.async {
+            AmityStoryCommentCountStore.shared.clearAll()
+        }
     }
     
     func markAsSeen(_ storyModel: AmityStoryModel) {

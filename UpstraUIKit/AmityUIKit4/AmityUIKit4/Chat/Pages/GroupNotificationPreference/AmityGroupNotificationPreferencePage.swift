@@ -78,6 +78,7 @@ public struct AmityGroupNotificationPreferencePage: AmityPageView {
 
     public var body: some View {
         AmityModuleGateView(pageId: .groupNotificationPreferencePage) { gatedBody }
+            .updateTheme(with: viewConfig)
     }
 
     @ViewBuilder

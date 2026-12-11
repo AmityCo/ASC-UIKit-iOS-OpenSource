@@ -197,7 +197,18 @@ class CommentComposerViewModel: ObservableObject {
     func createComment(text: String, parentId: String? = nil, mentionData: MentionData?) async throws -> AmityComment {
         let links = AmityPreviewLinkWizard.shared.buildLinks(from: text)
         let createOptions = AmityCommentCreateOptions(referenceId: referenceId, referenceType: referenceType, text: text, parentId: parentId, metadata: mentionData?.metadata, mentioneeBuilder: mentionData?.mentionee, links: links.isEmpty ? nil : links)
-        return try await commentManager.createComment(createOptions: createOptions)
+
+        // Read before the SDK call: the SDK adds 1 to the story before createComment returns.
+        let countStore = AmityStoryCommentCountStore.shared
+        let storyCountBaseline = referenceType == .story ? countStore.baseline(for: referenceId) : nil
+
+        let comment = try await commentManager.createComment(createOptions: createOptions)
+
+        // A comment held for review is not public yet, so it does not count.
+        if let storyCountBaseline, comment.approvalStatus != .pending {
+            countStore.onCommentCountChanged(storyId: referenceId, baseline: storyCountBaseline, delta: 1)
+        }
+        return comment
     }
 
     func applyMentionPrefill(for comment: AmityCommentModel) {

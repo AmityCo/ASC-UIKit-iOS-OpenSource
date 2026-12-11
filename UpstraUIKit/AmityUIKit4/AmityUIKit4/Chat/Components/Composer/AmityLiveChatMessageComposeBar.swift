@@ -254,18 +254,7 @@ public struct AmityLiveChatMessageComposeBar: AmityComponentView {
                 }
             }
         }
-        .alert(isPresented: $showingCameraPermissionAlert) {
-            Alert(
-                title: Text(AmityLocalizedStringSet.Chat.ComposerCamera.deniedTitle.localizedString),
-                message: Text(AmityLocalizedStringSet.Chat.ComposerCamera.deniedMessage.localizedString),
-                primaryButton: .default(Text(AmityLocalizedStringSet.Chat.ComposerCamera.openSettings.localizedString), action: {
-                    if let url = URL(string: UIApplication.openSettingsURLString) {
-                        UIApplication.shared.open(url)
-                    }
-                }),
-                secondaryButton: .cancel()
-            )
-        }
+        .cameraPermissionDeniedAlert(isPresented: $showingCameraPermissionAlert)
     }
 
     // MARK: - Helpers
@@ -283,7 +272,7 @@ public struct AmityLiveChatMessageComposeBar: AmityComponentView {
                 label: AmityLocalizedStringSet.Chat.camera.localizedString
             ) {
                 showMediaSection = false
-                MessageCameraPermission.request { granted in
+                CameraPermission.request { granted in
                     if granted {
                         showingCameraPicker = true
                     } else {

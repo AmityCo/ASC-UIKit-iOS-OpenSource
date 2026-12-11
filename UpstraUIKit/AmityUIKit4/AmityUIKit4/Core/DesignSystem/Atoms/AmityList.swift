@@ -42,7 +42,7 @@ struct AmityListItem: View {
     private let trailing: AnyView?
     private let bottom: AnyView?
     private let onPress: (() -> Void)?
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     init(title: String,
          color: ListColorEnum = .default,

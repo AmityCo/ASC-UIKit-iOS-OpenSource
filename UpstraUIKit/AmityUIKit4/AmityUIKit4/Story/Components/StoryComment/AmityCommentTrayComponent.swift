@@ -38,6 +38,7 @@ public struct AmityCommentTrayComponent: AmityComponentView {
         self.pageId = pageId
         
         let bottomSheetVM = CommentBottomSheetViewModel()
+        bottomSheetVM.storyIdForCount = referenceType == .story ? referenceId : nil
         bottomSheetVM.checkDeletePermission(communityId: community?.communityId)
         self._commentBottomSheetViewModel = StateObject(wrappedValue: bottomSheetVM)
     }

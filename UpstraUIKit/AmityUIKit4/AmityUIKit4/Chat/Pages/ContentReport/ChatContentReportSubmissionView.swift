@@ -57,6 +57,7 @@ struct ChatContentReportSuccessView: View {
             .padding(16)
         }
         .background(Color(viewConfig.color(.surfaceSheetsBackgroundGeneral)))
+        .updateTheme(with: viewConfig)
     }
 }
 
@@ -109,5 +110,6 @@ struct ChatContentReportErrorView: View {
             .padding(16)
         }
         .background(Color(viewConfig.color(.surfaceSheetsBackgroundGeneral)))
+        .updateTheme(with: viewConfig)
     }
 }

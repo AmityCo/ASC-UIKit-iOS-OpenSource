@@ -48,6 +48,7 @@ public struct AmityEmptyStateView: View {
             
             configuration.tapAction?()
         }
+        .updateTheme(with: viewConfig)
     }
     
     public struct Configuration {

@@ -42,6 +42,7 @@ struct PostCreationMediaAttachmentPreviewView: View {
                     // No onIndexChanged: the composer returns to the frame originally tapped, not the
                     // last one viewed. The inverse of the feed, deliberately.
                 )
+                .updateTheme(with: viewerViewConfig)
             }
     }
 

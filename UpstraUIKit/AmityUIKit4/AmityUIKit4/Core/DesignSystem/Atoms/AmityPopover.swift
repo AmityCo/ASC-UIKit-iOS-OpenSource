@@ -18,7 +18,7 @@ struct AmityPopover<Content: View>: View {
 
     private let width: CGFloat
     private let content: Content
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     /// - Parameter width: fixed instance width — 240 (create-chat / generic) or 160
     ///   (compact message-/media-pressed menus), per the spec's variant widths.
@@ -52,7 +52,7 @@ struct AmityPopoverRow<Content: View>: View {
     private let isDisabled: Bool
     private let action: () -> Void
     private let content: Content
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     /// - Parameter height: 56 (create-chat rows) or 48 (message-/media-pressed rows).
     init(height: CGFloat = 56,

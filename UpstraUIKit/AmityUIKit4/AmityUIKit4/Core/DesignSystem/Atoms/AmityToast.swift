@@ -46,7 +46,7 @@ struct AmityToast: View {
     private let showIcon: Bool
     private let duration: Double?
     private let onDismiss: () -> Void
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     init(message: String,
          variant: ToastVariantEnum,

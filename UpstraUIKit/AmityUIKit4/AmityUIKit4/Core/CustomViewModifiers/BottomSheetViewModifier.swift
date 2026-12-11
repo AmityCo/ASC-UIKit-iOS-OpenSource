@@ -17,6 +17,7 @@ struct BottomSheetModifier<SheetContent>: ViewModifier where SheetContent: View 
     private let height: BottomSheetHeight
     private let sheetContent: () -> SheetContent
     private let backgroundColor: Color
+    private let onDismiss: (() -> Void)?
     @Binding private var isShowing: Bool
     @State private var offset: CGFloat = 0.0
     @State private var showContentView: Bool = false
@@ -24,10 +25,11 @@ struct BottomSheetModifier<SheetContent>: ViewModifier where SheetContent: View 
     @State private var backgroundOpacity: CGFloat = 0.4
     @State private var sheetViewHeight: CGFloat = 0.0
     
-    init(isShowing: Binding<Bool>, height: BottomSheetHeight, backgroundColor: Color = Color(AmityUIKitConfigController.shared.getTheme().backgroundColor), sheetContent: @escaping () -> SheetContent) {
+    init(isShowing: Binding<Bool>, height: BottomSheetHeight, backgroundColor: Color = Color(AmityUIKitConfigController.shared.getTheme().backgroundColor), onDismiss: (() -> Void)? = nil, sheetContent: @escaping () -> SheetContent) {
         self._isShowing = isShowing
         self.height = height
         self.backgroundColor = backgroundColor
+        self.onDismiss = onDismiss
         self.sheetContent = sheetContent
     }
     
@@ -55,7 +57,7 @@ struct BottomSheetModifier<SheetContent>: ViewModifier where SheetContent: View 
                     }
                 }
             }
-            .fullScreenCover(isPresented: $isSheetPresented) {
+            .fullScreenCover(isPresented: $isSheetPresented, onDismiss: onDismiss) {
                 ZStack(alignment: .bottom) {
                     if showContentView {
                         Color.black
@@ -140,7 +142,8 @@ struct BottomSheetModifier<SheetContent>: ViewModifier where SheetContent: View 
 
 
 extension View {
-    func bottomSheet<SheetContent: View>(isShowing: Binding<Bool>, height: BottomSheetHeight, backgroundColor: Color = Color(AmityUIKitConfigController.shared.getTheme().backgroundColor), sheetContent: @escaping () -> SheetContent) -> some View {
-        return self.modifier(BottomSheetModifier(isShowing: isShowing, height: height, backgroundColor: backgroundColor, sheetContent: sheetContent))
+    /// `onDismiss` runs once the sheet is fully gone, so it can safely present an alert or another full-screen view.
+    func bottomSheet<SheetContent: View>(isShowing: Binding<Bool>, height: BottomSheetHeight, backgroundColor: Color = Color(AmityUIKitConfigController.shared.getTheme().backgroundColor), onDismiss: (() -> Void)? = nil, sheetContent: @escaping () -> SheetContent) -> some View {
+        return self.modifier(BottomSheetModifier(isShowing: isShowing, height: height, backgroundColor: backgroundColor, onDismiss: onDismiss, sheetContent: sheetContent))
     }
 }

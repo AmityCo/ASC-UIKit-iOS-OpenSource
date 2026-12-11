@@ -34,7 +34,7 @@ struct CommunityListView: View {
                 }
             }
             
-            AmityEmptyStateView(configuration: .init(image: "communityNotFoundIcon", title: AmityLocalizedStringSet.Social.communityEmptyStateTitle.localizedString, subtitle: nil, iconSize: CGSize(width: 60, height: 60), renderingMode: .original, tapAction: nil))
+            AmityEmptyStateView(configuration: .init(image: "communityNotFoundIcon", title: AmityLocalizedStringSet.Social.communityEmptyStateTitle.localizedString, subtitle: nil, iconSize: CGSize(width: 60, height: 60), renderingMode: .template, iconTintColor: viewConfig.theme.baseColorShade4, tapAction: nil))
                 .opacity(viewModel.queryState == .loaded && viewModel.communities.isEmpty ? 1 : 0)
 
         }

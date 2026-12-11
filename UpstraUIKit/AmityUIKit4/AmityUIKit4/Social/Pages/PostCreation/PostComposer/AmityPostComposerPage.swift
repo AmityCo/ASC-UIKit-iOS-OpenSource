@@ -528,6 +528,7 @@ public struct AmityPostComposerPage: AmityPageView {
     func isPostDraftEmpty() -> Bool {
         let isDraftEmpty =
         viewModel.postText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        && viewModel.postTitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         && mediaAttatchmentViewModel.medias.isEmpty
         return isDraftEmpty
     }

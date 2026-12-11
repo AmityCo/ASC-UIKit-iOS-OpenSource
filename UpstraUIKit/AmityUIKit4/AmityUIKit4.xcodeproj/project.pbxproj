@@ -506,6 +506,7 @@
 				Core/Utilities/AmityPreviewLinkWizard.swift,
 				Core/Utilities/AmitySwiftUIHostWrapper.swift,
 				Core/Utilities/AmityKeyboardTapDismisser.swift,
+				Core/Utilities/CameraPermission.swift,
 				Core/Utilities/AmityUserAction.swift,
 				Core/Utilities/BuildInfo.swift,
 				Core/Utilities/ConfigControllers/AmityColorTokenResolver.swift,
@@ -874,6 +875,7 @@
 				Story/Elements/ViewStory/AmityProgressBarElement.swift,
 				Story/Models/AmityCommentModel.swift,
 				Story/Models/AmityCommunityModel.swift,
+				Story/Models/AmityStoryCommentCountStore.swift,
 				Story/Models/AmityStoryModel.swift,
 				Story/Models/AmityStoryTargetModel.swift,
 				Story/Pages/AmityStoryTargetSelectionPage.swift,
@@ -1023,7 +1025,7 @@
 			);
 			name = AmityUIKit4;
 			packageProductDependencies = (
-				1194EB39C80EDD77FAF562C5 /* SharedFrameworks */,
+				A5B42B7E9855486EF44A9589 /* SharedFrameworks */,
 			);
 			productName = AmityUIKit4;
 			productReference = 684AE0F12B0C5B0200FD7270 /* AmityUIKit4.framework */;
@@ -1075,7 +1077,7 @@
 			);
 			mainGroup = 684AE0E72B0C5B0100FD7270;
 			packageReferences = (
-				2112EAD872BBCF39077C1FA8 /* XCLocalSwiftPackageReference "SharedFrameworks" */,
+				958996D224164C92FA66F662 /* XCLocalSwiftPackageReference "SharedFrameworks" */,
 			);
 			preferredProjectObjectVersion = 56;
 			productRefGroup = 684AE0F22B0C5B0200FD7270 /* Products */;
@@ -1440,16 +1442,16 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		2112EAD872BBCF39077C1FA8 /* XCLocalSwiftPackageReference "SharedFrameworks" */ = {
+		958996D224164C92FA66F662 /* XCLocalSwiftPackageReference "SharedFrameworks" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../SharedFrameworks;
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		1194EB39C80EDD77FAF562C5 /* SharedFrameworks */ = {
+		A5B42B7E9855486EF44A9589 /* SharedFrameworks */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 2112EAD872BBCF39077C1FA8 /* XCLocalSwiftPackageReference "SharedFrameworks" */;
+			package = 958996D224164C92FA66F662 /* XCLocalSwiftPackageReference "SharedFrameworks" */;
 			productName = SharedFrameworks;
 		};
 /* End XCSwiftPackageProductDependency section */

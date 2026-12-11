@@ -179,8 +179,15 @@ public struct AmityCommentView: View {
                         .modifier(DeleteCommentSheet(
                             isPresented: $showSheet,
                             onDelete: {
-                                Task {
+                                Task { @MainActor in
+                                    let source = comment.comment
+                                    let countStore = AmityStoryCommentCountStore.shared
+                                    let storyId = source.referenceType == .story ? source.referenceId : nil
+                                    let baseline = storyId.flatMap { countStore.baseline(for: $0) }
                                     try await commentManager.deleteComment(withId: comment.id)
+                                    if let storyId, let baseline {
+                                        countStore.onCommentCountChanged(storyId: storyId, baseline: baseline, delta: -1)
+                                    }
                                 }
                             }
                         ))

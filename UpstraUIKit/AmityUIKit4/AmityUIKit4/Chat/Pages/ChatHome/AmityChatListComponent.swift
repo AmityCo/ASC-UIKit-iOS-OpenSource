@@ -11,7 +11,7 @@ import AmitySDK
 struct ChatListSwipeAction<Content: View>: View {
     let icon: AmityIcon.DesignSystem
     let label: String
-    let viewConfig: AmityViewConfigController
+    @ObservedObject var viewConfig: AmityViewConfigController
     let action: () -> Void
     @ViewBuilder let content: () -> Content
 
@@ -61,7 +61,7 @@ struct AmityChatListComponent: View {
     let channels: [AmityChannel]
     let isLoading: Bool
     let tab: ChatHomeTab
-    let viewConfig: AmityViewConfigController
+    @ObservedObject var viewConfig: AmityViewConfigController
     let isPushNotificationEnabled: Bool
     let onChannelTap: (AmityChannel) -> Void
     let onLoadMore: () -> Void

@@ -79,7 +79,7 @@ struct AmityAvatar: View {
     private let borderWidth: CGFloat
     private let label: String?
     private let indicator: AnyView?
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     init(variant: AvatarVariantEnum,
          imageUrl: String? = nil,

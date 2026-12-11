@@ -13,7 +13,7 @@ struct AmityEventDiscussionFeedComponent: View {
     @EnvironmentObject public var host: AmitySwiftUIHostWrapper
     @ObservedObject var viewModel: AmityEventDetailPageViewModel
     
-    @StateObject private var viewConfig: AmityViewConfigController = .init(pageId: .socialHomePage)
+    @StateObject private var viewConfig: AmityViewConfigController = .init(pageId: .eventDetailPage)
     
     private let page: AmityEventDetailPage
     

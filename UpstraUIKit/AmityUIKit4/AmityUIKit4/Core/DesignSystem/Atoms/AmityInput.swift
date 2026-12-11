@@ -138,7 +138,7 @@ struct AmityInput: View {
     private let highlightMatch: Bool
     private let multiline: Bool
 
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     // Callbacks
     private let onChangeText: ((String) -> Void)?

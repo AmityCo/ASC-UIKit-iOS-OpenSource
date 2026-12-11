@@ -34,7 +34,7 @@ struct AmityChip: View {
     private let isDisabled: Bool
     private let leading: AnyView?
     private let trailing: AnyView?
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     init(type: ChipTypeEnum,
          size: ChipSizeEnum = .m,

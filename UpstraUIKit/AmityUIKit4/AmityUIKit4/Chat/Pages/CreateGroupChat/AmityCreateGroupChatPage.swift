@@ -12,6 +12,7 @@ private enum CreateGroupAlert: Identifiable {
     case leaveConfirm
     case inappropriateImage
     case avatarUploadFailed
+    case cameraDenied
 
     var id: Self { self }
 }
@@ -34,6 +35,7 @@ public struct AmityCreateGroupChatPage: AmityPageView {
     @State private var activeAlert: CreateGroupAlert? = nil
     @State private var showImageSourceSheet: Bool = false
     @State private var showCameraPicker: Bool = false
+    @State private var openCameraAfterSheetDismiss: Bool = false
 
     // MARK: - Avatar pre-upload state
     @State private var isUploadingAvatar: Bool = false
@@ -101,14 +103,12 @@ public struct AmityCreateGroupChatPage: AmityPageView {
         .onChange(of: selectedAvatar) { newImage in
             handleAvatarSelectionChange(newImage)
         }
-        .bottomSheet(isShowing: $showImageSourceSheet, height: .contentSize, backgroundColor: Color(viewConfig.theme.backgroundColor)) {
+        .bottomSheet(isShowing: $showImageSourceSheet, height: .contentSize, backgroundColor: Color(viewConfig.theme.backgroundColor), onDismiss: openCameraIfRequested) {
             VStack(spacing: 0) {
                 // Camera option
                 Button {
+                    openCameraAfterSheetDismiss = true
                     showImageSourceSheet = false
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                        showCameraPicker = true
-                    }
                 } label: {
                     HStack(spacing: 12) {
                         Image(AmityIcon.DesignSystem.cameraR.imageResource)
@@ -172,6 +172,8 @@ public struct AmityCreateGroupChatPage: AmityPageView {
                         : AmityLocalizedStringSet.Chat.uploadFailedMessage.localizedString),
                     dismissButton: .default(Text(AmityLocalizedStringSet.Chat.okButton.localizedString))
                 )
+            case .cameraDenied:
+                return CameraPermission.deniedAlert()
             }
         }
     }
@@ -380,6 +382,18 @@ public struct AmityCreateGroupChatPage: AmityPageView {
                 isSelected: !isPublic
             ) {
                 isPublic = false
+            }
+        }
+    }
+
+    private func openCameraIfRequested() {
+        guard openCameraAfterSheetDismiss else { return }
+        openCameraAfterSheetDismiss = false
+        CameraPermission.request { granted in
+            if granted {
+                showCameraPicker = true
+            } else {
+                activeAlert = .cameraDenied
             }
         }
     }

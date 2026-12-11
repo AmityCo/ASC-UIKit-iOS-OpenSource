@@ -17,7 +17,7 @@ struct AmityEventInfoComponent: View {
         self.viewModel = viewModel
     }
     
-    @StateObject private var viewConfig: AmityViewConfigController = .init(pageId: .socialHomePage)
+    @StateObject private var viewConfig: AmityViewConfigController = .init(pageId: .eventDetailPage)
     
     /// Resolves the thumbnail URL using priority: Event cover image -> creator-uploaded → live thumbnail → placeholder
     private var resolvedThumbnailURL: String {
@@ -135,12 +135,15 @@ struct AmityEventInfoComponent: View {
                     HStack {
                         Image(AmityIcon.copyTextIcon.imageResource)
                             .renderingMode(.template)
-                            .foregroundColor(Color(viewConfig.theme.baseColor))
 
                         Text(AmityLocalizedStringSet.Social.eventInfoCopy.localizedString)
                     }
                 }
-                .buttonStyle(AmityLineButtonStyle(viewConfig: viewConfig))
+                .buttonStyle(AmityLineButtonStyle(
+                    viewConfig: viewConfig,
+                    borderColor: viewConfig.theme.secondaryColorShade3,
+                    contentColor: viewConfig.theme.secondaryColor
+                ))
                 .padding(.top, 16)
                 .padding(.bottom, 32)
             } else {
@@ -232,12 +235,15 @@ struct AmityEventInfoComponent: View {
                         HStack {
                             Image(AmityIcon.copyTextIcon.imageResource)
                                 .renderingMode(.template)
-                                .foregroundColor(Color(viewConfig.theme.baseColor))
 
                             Text(AmityLocalizedStringSet.Social.eventInfoCopy.localizedString)
                         }
                     }
-                    .buttonStyle(AmityLineButtonStyle(viewConfig: viewConfig))
+                    .buttonStyle(AmityLineButtonStyle(
+                        viewConfig: viewConfig,
+                        borderColor: viewConfig.theme.secondaryColorShade3,
+                        contentColor: viewConfig.theme.secondaryColor
+                    ))
                     .padding(.top, 16)
                     .padding(.bottom, 32)
                 }
@@ -246,8 +252,9 @@ struct AmityEventInfoComponent: View {
         .padding(.horizontal, 16)
         .padding(.top, 16)
         .padding(.bottom, 32)
+        .updateTheme(with: viewConfig)
     }
-    
+
     func getStreamStatus(status: AmityRoomStatus) -> String {
         switch status {
         case .ended, .terminated:

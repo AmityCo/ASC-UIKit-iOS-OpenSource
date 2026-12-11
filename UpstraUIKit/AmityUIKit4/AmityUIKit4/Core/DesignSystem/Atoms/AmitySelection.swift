@@ -42,7 +42,7 @@ struct AmitySelection: View {
     private let isDisabled: Bool
     private let value: String?
     private let onChange: (Bool, String?) -> Void
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     init(variant: SelectionVariantEnum,
          isSelected: Bool,
@@ -77,7 +77,7 @@ private struct AmitySelectionAtomStyle: ButtonStyle {
 
     let variant: SelectionVariantEnum
     let isSelected: Bool
-    let viewConfig: AmityViewConfigController
+    @ObservedObject var viewConfig: AmityViewConfigController
 
     // Geometry (spec): 24×24 hit-area frame, 20×20 circle (2 pt inset), fully circular (r=100%).
     private let frameSize: CGFloat = 24

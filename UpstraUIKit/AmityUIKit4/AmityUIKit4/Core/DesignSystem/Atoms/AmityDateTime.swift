@@ -29,7 +29,7 @@ struct AmityDateTime: View {
     private let variant: DateTimeVariantEnum
     private let text: String
     private let editedSuffix: String?
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     /// - Parameters:
     ///   - text: the pre-formatted date/time string.

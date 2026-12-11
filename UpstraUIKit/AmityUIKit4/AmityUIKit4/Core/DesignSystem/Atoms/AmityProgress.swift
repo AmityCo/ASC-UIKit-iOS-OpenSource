@@ -44,7 +44,7 @@ struct AmityProgress: View {
     private let state: ProgressStateEnum
     private let onSeek: ((Double) -> Void)?
     private let onChange: ((Double) -> Void)?
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     @State private var isSpinning = false
 

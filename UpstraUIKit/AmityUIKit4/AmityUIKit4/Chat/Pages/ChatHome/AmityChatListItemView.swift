@@ -17,7 +17,7 @@ struct AmityChatListItemView: View {
     /// The list's sort, which decides the row's time (see `rowTime(for:sortBy:)`).
     let sortBy: AmityChannelSortBy
 
-    let viewConfig: AmityViewConfigController
+    @ObservedObject var viewConfig: AmityViewConfigController
 
     init(
         channel: AmityChannel,

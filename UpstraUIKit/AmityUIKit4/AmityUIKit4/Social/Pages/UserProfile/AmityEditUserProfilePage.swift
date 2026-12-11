@@ -109,8 +109,10 @@ public struct AmityEditUserProfilePage: AmityPageView {
             ImageVideoCameraPicker(viewModel: imagePickerViewModel, mediaType: $showImagePicker.mediaType, sourceType: $showImagePicker.sourceType)
                 .ignoresSafeArea()
         }
-        .onChange(of: imagePickerViewModel) { _ in
-            validateDataChanged()
+        .onReceive(imagePickerViewModel.$selectedImage.dropFirst()) { _ in
+            DispatchQueue.main.async {
+                validateDataChanged()
+            }
         }
         .onChange(of: aboutText) { _ in
             validateDataChanged()
@@ -135,6 +137,11 @@ public struct AmityEditUserProfilePage: AmityPageView {
                 .foregroundColor(Color(viewConfig.theme.baseColor))
                 .frame(width: 24, height: 20)
                 .onTapGesture {
+                    guard isExistingDataChanged else {
+                        host.controller?.navigationController?.popViewController()
+                        return
+                    }
+
                     let alert = UIAlertController(title: AmityLocalizedStringSet.Social.userProfileEditAlertTitle.localizedString, message: AmityLocalizedStringSet.Social.userProfileEditAlertMessage.localizedString, preferredStyle: .alert)
                     let cancelAction = UIAlertAction(title: AmityLocalizedStringSet.General.cancel.localizedString, style: .cancel)
                     let discardAction = UIAlertAction(title: AmityLocalizedStringSet.Social.discard.localizedString, style: .destructive) { _ in

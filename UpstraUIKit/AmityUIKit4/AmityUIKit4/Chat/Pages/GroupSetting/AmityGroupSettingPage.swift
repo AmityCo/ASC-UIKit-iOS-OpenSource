@@ -110,6 +110,7 @@ public struct AmityGroupSettingPage: AmityPageView {
 
     public var body: some View {
         AmityModuleGateView(pageId: .groupSettingPage) { gatedBody }
+            .updateTheme(with: viewConfig)
     }
 
     @ViewBuilder

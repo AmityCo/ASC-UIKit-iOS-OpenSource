@@ -55,6 +55,7 @@ struct PostDetailEmptyStateView: View {
         .padding(32)
         .frame(maxWidth: .infinity)
         .background(Color(viewConfig.theme.backgroundColor))
+        .updateTheme(with: viewConfig)
     }
 }
 

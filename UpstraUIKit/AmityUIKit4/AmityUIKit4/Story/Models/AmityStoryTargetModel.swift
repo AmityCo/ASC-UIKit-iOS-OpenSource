@@ -68,6 +68,13 @@ public class AmityStoryTargetModel: ObservableObject, Identifiable, Equatable {
         prepareDatasource(totalSeenStoryCount)
     }
     
+    /// Fetches the first page again from the server, for example to get fresh comment counts.
+    /// Skipped offline: a failed first-page fetch ends the collection's observation.
+    func refreshStories() {
+        guard NetworkMonitor.shared.isConnected, let storyCollection else { return }
+        storyCollection.resetPage()
+    }
+    
     func prepareDatasource(_ totalSeenStoryCount: Int) {
         guard let storyCollection else { return }
         
@@ -137,6 +144,7 @@ public class AmityStoryTargetModel: ObservableObject, Identifiable, Equatable {
                 return PaginatedItem<AmityStoryModel>(id: ad.adId, type: .ad(ad))
                 
             case .content(let story):
+                AmityStoryCommentCountStore.shared.onSdkCount(storyId: story.storyId, sdkCount: story.commentsCount)
                 if let videoURLStr = story.getVideoInfo()?.getVideo(resolution: .res_720p), let videoURL = URL(string: videoURLStr) {
                     videoURLs.append(videoURL)
                 }

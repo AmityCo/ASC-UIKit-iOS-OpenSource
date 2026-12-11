@@ -29,7 +29,7 @@ struct AmityToggle: View {
     private let isDisabled: Bool
     private let icon: AmityIcon.DesignSystem?
     private let onChange: (Bool) -> Void
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     init(isOn: Bool,
          isDisabled: Bool = false,
@@ -62,7 +62,7 @@ private struct AmityToggleButtonStyle: ButtonStyle {
 
     let isOn: Bool
     let icon: AmityIcon.DesignSystem?
-    let viewConfig: AmityViewConfigController
+    @ObservedObject var viewConfig: AmityViewConfigController
 
     // iOS geometry (spec: track 48×28, r=H/2 pill). Thumb inset 2 → 24pt, travels ±10 from centre.
     private let trackWidth: CGFloat = 48

@@ -43,7 +43,7 @@ struct AmityDivider: View {
     private let orientation: DividerOrientationEnum
     private let inset: Bool
     private let label: String?
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     /// - Parameter inset: whether the line renders with the 16 pt horizontal inset. When omitted it
     ///   defaults to `true` for `.content` and `false` for `.post`, matching the per-variant spec

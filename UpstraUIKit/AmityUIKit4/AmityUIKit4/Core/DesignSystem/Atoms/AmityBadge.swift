@@ -115,7 +115,7 @@ struct AmityBadge: View {
     private let size: BadgeSizeEnum
     private let border: Bool
     private let preset: AmityBadgePreset?
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     init(variant: BadgeVariantEnum,
          label: String? = nil,

@@ -344,6 +344,8 @@ enum AmityIcon: String, ImageResourceProvider {
     case communityPeopleIcon = "communityPeopleIcon"
     case eventAttendeeIcon = "eventAttendeeIcon"
     case eventRSVPBellIcon = "eventRSVPBellIcon"
+    case eventGoingIcon = "eventGoingIcon"
+    case eventNotGoingIcon = "eventNotGoingIcon"
     case tagIcon = "tagIcon"
     case productTagFilledIcon = "productTagFilledIcon"
     case livestreamPostPlayerActionButton = "livestream_post_player_action_button"

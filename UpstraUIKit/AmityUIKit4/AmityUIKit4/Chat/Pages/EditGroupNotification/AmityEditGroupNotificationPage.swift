@@ -58,6 +58,7 @@ public struct AmityEditGroupNotificationPage: AmityPageView {
 
     public var body: some View {
         AmityModuleGateView(pageId: .editGroupNotificationPage) { gatedBody }
+            .updateTheme(with: viewConfig)
     }
 
     @ViewBuilder

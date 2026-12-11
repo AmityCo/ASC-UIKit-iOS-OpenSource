@@ -124,7 +124,7 @@ struct AmityButton: View {
     private let icon: AmityIcon.DesignSystem?
     private let isDisabled: Bool
     private let onClick: () -> Void
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     /// - Parameters:
     ///   - variant: required sub-component discriminator.
@@ -210,7 +210,7 @@ private struct AmityMainButtonRenderStyle: ButtonStyle {
     let size: MainButtonSizeEnum
     let label: String?
     let icon: AmityIcon.DesignSystem?
-    let viewConfig: AmityViewConfigController
+    @ObservedObject var viewConfig: AmityViewConfigController
 
     private var isSmall: Bool { size == .sm }
     private var isLink: Bool { style == .link }
@@ -315,7 +315,7 @@ private struct AmityIconButtonRenderStyle: ButtonStyle {
     let size: IconButtonSizeEnum
     let label: String?
     let icon: AmityIcon.DesignSystem?
-    let viewConfig: AmityViewConfigController
+    @ObservedObject var viewConfig: AmityViewConfigController
 
     func makeBody(configuration: Configuration) -> some View {
         let state = ButtonInteractionState.resolve(isEnabled: isEnabled, isPressed: configuration.isPressed)
@@ -384,7 +384,7 @@ private struct AmitySquareButtonRenderStyle: ButtonStyle {
     let hierarchy: ButtonHierarchyEnum
     let label: String?
     let icon: AmityIcon.DesignSystem?
-    let viewConfig: AmityViewConfigController
+    @ObservedObject var viewConfig: AmityViewConfigController
 
     // Fixed geometry (spec): 80×82, pad 16/8, gap 4, vertical icon-over-label, radius "—" → 0.
     private let width: CGFloat = 80

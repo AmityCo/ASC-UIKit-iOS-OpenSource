@@ -82,14 +82,22 @@ struct AmityLineButtonStyle: ButtonStyle {
     private let size: ButtonSize
     private let radius: CGFloat
     private let borderColor: UIColor?
+    private let contentColor: UIColor?
+    private let disabledContentColor: UIColor?
+    private let disabledBorderColor: UIColor?
     
+    /// Colours left `nil` keep the default look: `baseColor` content, `baseColorShade3` border,
+    /// and 60% opacity when disabled.
     init(
         viewConfig: AmityViewConfigController,
         size: ButtonSize = .expanded,
         hPadding: CGFloat = 16,
         vPadding: CGFloat = 12,
         radius: CGFloat = 8,
-        borderColor: UIColor? = nil
+        borderColor: UIColor? = nil,
+        contentColor: UIColor? = nil,
+        disabledContentColor: UIColor? = nil,
+        disabledBorderColor: UIColor? = nil
     ) {
         self.viewConfig = viewConfig
         self.vPadding = vPadding
@@ -97,18 +105,28 @@ struct AmityLineButtonStyle: ButtonStyle {
         self.size = size
         self.radius = radius
         self.borderColor = borderColor
+        self.contentColor = contentColor
+        self.disabledContentColor = disabledContentColor
+        self.disabledBorderColor = disabledBorderColor
     }
     
     var borderColorState: Color {
         let enabledState = Color(borderColor ?? viewConfig.theme.baseColorShade3)
-        let disabledState = enabledState.opacity(0.6)
-        return isEnabled ? enabledState : disabledState
+        guard !isEnabled else { return enabledState }
+        if let disabledBorderColor {
+            return Color(disabledBorderColor)
+        }
+        return enabledState.opacity(0.6)
     }
     
     func contentColorState(isPressed: Bool) -> Color {
-        let enabledState = isPressed ? Color(viewConfig.theme.baseColor.withAlphaComponent(0.3)) : Color(viewConfig.theme.baseColor)
-        let disabledState = enabledState.opacity(0.6)
-        return isEnabled ? enabledState : disabledState
+        let color = contentColor ?? viewConfig.theme.baseColor
+        let enabledState = isPressed ? Color(color.withAlphaComponent(0.3)) : Color(color)
+        guard !isEnabled else { return enabledState }
+        if let disabledContentColor {
+            return Color(disabledContentColor)
+        }
+        return enabledState.opacity(0.6)
     }
     
     func makeBody(configuration: Configuration) -> some View {

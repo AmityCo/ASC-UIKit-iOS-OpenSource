@@ -217,7 +217,13 @@ struct EventDetailHeaderView: View {
             } label: {
                 buttonContent
             }
-            .buttonStyle(AmityLineButtonStyle(viewConfig: viewConfig))
+            .buttonStyle(AmityLineButtonStyle(
+                viewConfig: viewConfig,
+                borderColor: viewConfig.theme.secondaryColorShade3,
+                contentColor: viewConfig.theme.secondaryColor,
+                disabledContentColor: viewConfig.theme.baseColorShade3,
+                disabledBorderColor: viewConfig.theme.baseColorShade4
+            ))
             .padding(.top, 16)
             .disabled(viewModel.eventStatus == .live || viewModel.eventStatus == .ended)
         case .unanswered:

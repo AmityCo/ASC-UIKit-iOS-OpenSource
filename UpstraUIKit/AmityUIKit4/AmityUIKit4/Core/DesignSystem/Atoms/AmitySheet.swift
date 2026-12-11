@@ -21,7 +21,7 @@ struct AmitySheet<Content: View>: View {
     private let leadingAction: AnyView?
     private let trailingAction: AnyView?
     private let content: Content
-    private let viewConfig: AmityViewConfigController
+    @ObservedObject private var viewConfig: AmityViewConfigController
 
     /// Header parts are all optional; when `title`/`sheetDescription`/actions are nil the
     /// header row is omitted (every chat consumer runs Header-off — grab pill + content only).
