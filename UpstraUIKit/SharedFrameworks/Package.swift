@@ -23,17 +23,17 @@ let package = Package(
             dependencies: []),
         .binaryTarget(
                     name: "AmitySDK",
-                    url: "https://sdk.amity.co/sdk-release/ios-uikit-frameworks/4.35.1/AmitySDK.xcframework.zip",
+                    url: "https://sdk.social.plus/sdk-release/ios-uikit-frameworks/4.35.1/AmitySDK.xcframework.zip",
                     checksum: "837c9b05da0e82504c6d88e3deb82e2c8752d448d31729f92fcfd1e7964f2c92"
                 ),
         .binaryTarget(
                     name: "AmityLiveVideoBroadcastKit",
-                    url: "https://sdk.amity.co/sdk-release/ios-uikit-frameworks/4.35.1/AmityLiveVideoBroadcastKit.xcframework.zip",
+                    url: "https://sdk.social.plus/sdk-release/ios-uikit-frameworks/4.35.1/AmityLiveVideoBroadcastKit.xcframework.zip",
                     checksum: "8bae99aeb2963c9422422e0799439dd5448e3a97990f7a7fb7dc96154f008419"
                 ),
         .binaryTarget(
                     name: "AmityVideoPlayerKit",
-                    url: "https://sdk.amity.co/sdk-release/ios-uikit-frameworks/4.35.1/AmityVideoPlayerKit.xcframework.zip",
+                    url: "https://sdk.social.plus/sdk-release/ios-uikit-frameworks/4.35.1/AmityVideoPlayerKit.xcframework.zip",
                     checksum: "a5a6b28db8cc57087ec854330c8a6ff211fb7bb82bc787400961b4bfe619fd7d"
                 ),
         .binaryTarget(
