@@ -1638,3 +1638,4 @@
 // Chat home — sort not available (REQ-022)
 "amity_chat_home_error_title" = "ไม่สามารถโหลดแชทได้";
 "amity_chat_home_error_description" = "เกิดข้อผิดพลาด โปรดลองอีกครั้งในภายหลัง";
+"amity_social_story_no_longer_available" = "สตอรี่นี้ไม่มีให้บริการอีกต่อไป";

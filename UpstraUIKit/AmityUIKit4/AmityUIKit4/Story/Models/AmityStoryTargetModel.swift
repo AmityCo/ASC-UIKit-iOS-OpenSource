@@ -33,11 +33,15 @@ public class AmityStoryTargetModel: ObservableObject, Identifiable, Equatable {
     @Published var hasFailedStory: Bool = false
     @Published var hasSyncingStory: Bool = false
     @Published var unseenStoryIndex: Int = 0
+    /// The server answered with no active story in this target, for example because its last
+    /// story was deleted on another device after the ring was shown.
+    @Published var isUnavailable: Bool = false
     
     private var storyCollection: AmityCollection<AmityStory>?
     private var cancellable: Set<AnyCancellable> = Set()
     private var paginator: UIKitPaginator<AmityStory>?
     private var paginatorCancellable: AnyCancellable?
+    private var availabilityCancellable: AnyCancellable?
     
     private let storyManager = StoryManager()
     
@@ -85,6 +89,15 @@ public class AmityStoryTargetModel: ObservableObject, Identifiable, Equatable {
         }
         
         paginatorCancellable = nil
+        
+        availabilityCancellable = storyCollection.$loadingStatus
+            .combineLatest(storyCollection.$snapshots)
+            .map { status, stories in status == .loaded && stories.isEmpty }
+            .removeDuplicates()
+            .debounce(for: .milliseconds(300), scheduler: DispatchQueue.main)
+            .sink { [weak self] isUnavailable in
+                self?.isUnavailable = isUnavailable
+            }
         
         let communityId = storyTarget?.community?.communityId
         paginator = UIKitStoryPaginator(liveCollection: storyCollection, surplus: surplus, communityId: communityId, modelIdentifier: { $0.storyId })

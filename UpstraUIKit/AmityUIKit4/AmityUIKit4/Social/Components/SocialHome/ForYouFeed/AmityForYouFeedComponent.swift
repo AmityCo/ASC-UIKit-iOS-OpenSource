@@ -57,6 +57,11 @@ public struct AmityForYouFeedComponent: AmityComponentView {
             getPostListView()
                 .refreshable {
                     discardCarouselPositions()
+                    // The ranked posts keep their cursor (REQ-005). Stories, live rooms and
+                    // featured posts reload.
+                    viewModel.loadStoryTargets()
+                    viewModel.loadRoomPosts()
+                    viewModel.refreshGlobalPinnedPosts()
                     try? await Task.sleep(nanoseconds: 500_000_000)
                 }
         } else {
@@ -206,7 +211,7 @@ public struct AmityForYouFeedComponent: AmityComponentView {
     }
 
     /// `ForYouFeedViewModel` is a `@StateObject`, so its `loadFeed()` reset only ever fires on first
-    /// creation, and this feed's pull-to-refresh reloads no data. Both re-entry and the refresh
+    /// creation, and this feed's pull-to-refresh does not reload the ranked posts. Both re-entry and the refresh
     /// gesture therefore have to discard carousel position here.
     private func discardCarouselPositions() {
         PostMediaCarouselPositionStore.shared.reset()

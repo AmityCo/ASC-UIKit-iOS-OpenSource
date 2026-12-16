@@ -70,6 +70,7 @@ public struct AmityLocalizedStringSet {
         static let deleteStoryMessage = "delete_story_message"
         static let storyDeleteButton = "amity_story_delete_button"
         static let storyDeletedToastMessage = "story_deleted_toast_message"
+        static let storyUnavailableToastMessage = "amity_social_story_no_longer_available"
         static let failedToDeleteStoryToastMessage = "amity_social_failed_to_delete_story_please_try_again"
         static let failedStoryBannerMessage = "failed_story_banner_message"
         static let failedStoryAlertTitle = "failed_story_alert_title"

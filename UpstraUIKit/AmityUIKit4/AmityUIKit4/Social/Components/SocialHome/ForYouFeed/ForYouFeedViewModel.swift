@@ -245,21 +245,40 @@ class ForYouFeedViewModel: ObservableObject {
 
         pinnedPostCollection = postManager.getGlobalPinnedPost()
         pinnedPostCancellable = pinnedPostCollection?.$snapshots.sink { [weak self] result in
-            guard let self else { return }
-
-            var pinnedPostIds = Set<String>()
-            let pinnedPosts = result.compactMap { pinned -> AmityPost? in
-                if let postId = pinned.post?.postId {
-                    pinnedPostIds.insert(postId)
-                }
-                return pinned.post
-            }
-
-            self.globalPinnedPosts = pinnedPosts
-            self.globalPinnedPostsIds = pinnedPostIds
-
-            self.renderFeed()
+            self?.applyGlobalPinnedPosts(result)
         }
+    }
+
+    /// Pull-to-refresh: a new query fetches the featured posts again, so one added or removed on
+    /// the console shows up. The ranked posts keep their cursor (REQ-005). The current featured
+    /// posts stay on screen until the new query has loaded, so the list does not jump.
+    func refreshGlobalPinnedPosts() {
+        guard AmityUIKitConfigController.shared.isFeatureEnabled(AmityUIKitFeature.feed) else { return }
+
+        let collection = postManager.getGlobalPinnedPost()
+        pinnedPostCollection = collection
+        pinnedPostCancellable = collection.$snapshots
+            .combineLatest(collection.$loadingStatus)
+            .sink { [weak self] result, status in
+                guard let self else { return }
+                if result.isEmpty && status == .loading && !self.globalPinnedPosts.isEmpty { return }
+                self.applyGlobalPinnedPosts(result)
+            }
+    }
+
+    private func applyGlobalPinnedPosts(_ result: [AmityPinnedPost]) {
+        var pinnedPostIds = Set<String>()
+        let pinnedPosts = result.compactMap { pinned -> AmityPost? in
+            if let postId = pinned.post?.postId {
+                pinnedPostIds.insert(postId)
+            }
+            return pinned.post
+        }
+
+        globalPinnedPosts = pinnedPosts
+        globalPinnedPostsIds = pinnedPostIds
+
+        renderFeed()
     }
 
     // MARK: - Feed assembly

@@ -87,12 +87,23 @@ struct StoryCoreView: View, AmityViewIdentifiable {
                     }
                 }
                 .isHidden(viewConfig.isHidden(elementId: .progressBarElement), remove: false)
+            
+            if storyTarget.isUnavailable {
+                StoryUnavailableView(isActive: isActiveTarget)
+            }
+        }
+        .onReceive(storyTarget.$isUnavailable) { isUnavailable in
+            guard isUnavailable, isActiveTarget else { return }
+            storyPageViewModel.showActivityIndicator = false
         }
         .onChange(of: storyPageViewModel.storyTargetIndex) { targetIndex in
             viewModel.updateProgressBarViewModelProgressArray(viewModel.storySegmentIndex)
             viewModel.stopVideo()
             
             guard isActiveTarget else { return }
+            if storyTarget.isUnavailable {
+                storyPageViewModel.showActivityIndicator = false
+            }
             viewModel.storyTarget.fetchStory(totalSeenStoryCount: storyPageViewModel.seenStoryCount)
             viewModel.playIfVideoStory()
             
@@ -730,5 +741,75 @@ private struct CommentSheetDetents: ViewModifier {
 
     func body(content: Content) -> some View {
         content.presentationDetents([.fraction(0.75), .large], selection: $selection)
+    }
+}
+
+/// Shown in place of the story when the target has no active story left, for example after its
+/// last story was deleted on another device. The page's close button stays on top of it.
+/// Figma: [UIKit] Stories, "Skeleton story" (node 10373:35352).
+private struct StoryUnavailableView: View {
+    /// The toast shows only for the target on screen, not for a neighbour the pager preloads.
+    let isActive: Bool
+    
+    @EnvironmentObject private var viewConfig: AmityViewConfigController
+    @State private var showToast: Bool = false
+    
+    var body: some View {
+        ZStack(alignment: .top) {
+            // Figma: Base/Shade 1 under a black 40% overlay, then black 40% fading out over the
+            // top third and black 80% fading in at the bottom.
+            Color(viewConfig.theme.baseColorShade1)
+            Color.black.opacity(0.4)
+            LinearGradient(stops: [
+                .init(color: Color.black.opacity(0.4), location: 0),
+                .init(color: .clear, location: 0.335),
+                .init(color: .clear, location: 0.55),
+                .init(color: Color.black.opacity(0.8), location: 0.965),
+            ], startPoint: .top, endPoint: .bottom)
+            
+            HStack(alignment: .top, spacing: 0) {
+                Circle()
+                    .fill(skeletonColor)
+                    .frame(width: 48, height: 48)
+                
+                VStack(alignment: .leading, spacing: 16) {
+                    skeletonBar(width: 213)
+                    skeletonBar(width: 164)
+                }
+                .padding(.leading, 8)
+                .padding(.top, 8)
+                
+                Spacer()
+            }
+            .padding(EdgeInsets(top: 16, leading: 16, bottom: 0, trailing: 56))
+            
+            Image(AmityIcon.Chat.greyRetryIcon.imageResource)
+                .renderingMode(.template)
+                .resizable()
+                .scaledToFit()
+                .foregroundColor(Color(viewConfig.theme.baseColorShade3))
+                .frame(width: 28, height: 28)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .showToast(isPresented: $showToast,
+                   style: .warning,
+                   message: AmityLocalizedStringSet.Story.storyUnavailableToastMessage.localizedString,
+                   bottomPadding: 16)
+        .onAppear {
+            if isActive { showToast = true }
+        }
+        .onChange(of: isActive) { isActive in
+            if isActive { showToast = true }
+        }
+    }
+    
+    private var skeletonColor: Color {
+        Color(viewConfig.theme.baseColorShade1)
+    }
+    
+    private func skeletonBar(width: CGFloat) -> some View {
+        RoundedRectangle(cornerRadius: 12)
+            .fill(skeletonColor)
+            .frame(width: width, height: 8)
     }
 }

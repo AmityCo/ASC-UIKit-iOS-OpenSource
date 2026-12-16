@@ -1025,7 +1025,7 @@
 			);
 			name = AmityUIKit4;
 			packageProductDependencies = (
-				A5B42B7E9855486EF44A9589 /* SharedFrameworks */,
+				BAFA693ECB5159DF329CE654 /* SharedFrameworks */,
 			);
 			productName = AmityUIKit4;
 			productReference = 684AE0F12B0C5B0200FD7270 /* AmityUIKit4.framework */;
@@ -1077,7 +1077,7 @@
 			);
 			mainGroup = 684AE0E72B0C5B0100FD7270;
 			packageReferences = (
-				958996D224164C92FA66F662 /* XCLocalSwiftPackageReference "SharedFrameworks" */,
+				849D4F8674F3AA20B3C8D927 /* XCLocalSwiftPackageReference "SharedFrameworks" */,
 			);
 			preferredProjectObjectVersion = 56;
 			productRefGroup = 684AE0F22B0C5B0200FD7270 /* Products */;
@@ -1442,16 +1442,16 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		958996D224164C92FA66F662 /* XCLocalSwiftPackageReference "SharedFrameworks" */ = {
+		849D4F8674F3AA20B3C8D927 /* XCLocalSwiftPackageReference "SharedFrameworks" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../SharedFrameworks;
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		A5B42B7E9855486EF44A9589 /* SharedFrameworks */ = {
+		BAFA693ECB5159DF329CE654 /* SharedFrameworks */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 958996D224164C92FA66F662 /* XCLocalSwiftPackageReference "SharedFrameworks" */;
+			package = 849D4F8674F3AA20B3C8D927 /* XCLocalSwiftPackageReference "SharedFrameworks" */;
 			productName = SharedFrameworks;
 		};
 /* End XCSwiftPackageProductDependency section */
