@@ -658,7 +658,7 @@ public struct AmityPostContentComponent: AmityComponentView {
                             return
                         }
                         
-                        let context = AmityPostContentComponent.Context(category: category, shouldHideTarget: hideTarget, shouldHideMenuButton: hideMenuButton)
+                        let context = AmityPostContentComponent.Context(category: category, shouldHideTarget: hideTarget, shouldHideMenuButton: hideMenuButton, isCommentTap: true)
                         onTapAction?(context)
                     }
                 }) {
@@ -1012,15 +1012,18 @@ extension AmityPostContentComponent {
         var searchKeyword: String
         var event: AmityEvent?
         var isEventPost: Bool
-        
-        
+        /// True when the tap came from the Comment button, not from the post body.
+        var isCommentTap: Bool
+
+
         public init(shouldShowPollResults: Bool = false,
                     category: AmityPostCategory = .general,
                     shouldHideTarget: Bool = false,
                     shouldHideMenuButton: Bool = false,
                     isClipPost: Bool = false,
                     searchKeyword: String = "",
-                    event: AmityEvent? = nil
+                    event: AmityEvent? = nil,
+                    isCommentTap: Bool = false
         ) {
             self.showPollResults = shouldShowPollResults
             self.category = category
@@ -1030,6 +1033,7 @@ extension AmityPostContentComponent {
             self.searchKeyword = searchKeyword
             self.event = event
             self.isEventPost = event != nil
+            self.isCommentTap = isCommentTap
         }
     }
 }

@@ -78,7 +78,7 @@ struct CommentComposerView: View {
                 AmityTextEditorView(.comment(communityId: viewModel.community?.communityId ?? ""), text: $viewModel.text, mentionData: $viewModel.mentionData, textViewHeight: 34.0)
                     .placeholder(AmityLocalizedStringSet.Comment.commentTextFieldPlacholder.localizedString)
                     .maxExpandableHeight(120.0)
-                    .autoFocus(viewModel.replyState.showToReply)
+                    .autoFocus(viewModel.replyState.showToReply || viewModel.focusRequested)
                     .textColor(viewConfig.theme.baseColor)
                     .backgroundColor(viewConfig.theme.backgroundColor)
                     .hightlightColor(viewConfig.theme.primaryColor)
@@ -128,6 +128,7 @@ struct CommentComposerView: View {
                             Toast.showToast(style: .warning, message: message)
                         }
                         viewModel.replyState = (false, nil, nil)
+                        viewModel.focusRequested = false
                         viewModel.text.removeAll()
                     }
                     
@@ -174,7 +175,8 @@ class CommentComposerViewModel: ObservableObject {
     @Published var text: String = ""
     @Published var mentionData: MentionData = MentionData()
     @Published var prefillVersion: Int = 0
-    
+    @Published var focusRequested: Bool = false
+
     private let commentManager = CommentManager()
     private let postManager = PostManager()
     
@@ -228,6 +230,13 @@ class CommentComposerViewModel: ObservableObject {
         self.prefillVersion += 1
     }
     
+    /// The text editor focuses itself only once, when it first appears, so bumping
+    /// prefillVersion rebuilds it (the same way Reply does) to let it focus again.
+    func requestFocus() {
+        focusRequested = true
+        prefillVersion += 1
+    }
+
     func handleReplyAction(comment: AmityCommentModel, resolvedParentId: String?) {
         replyState = (true, comment, resolvedParentId ?? comment.commentId)
         let isL2Comment = comment.parentId != nil

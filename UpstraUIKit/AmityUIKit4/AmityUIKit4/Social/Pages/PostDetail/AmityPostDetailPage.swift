@@ -106,6 +106,8 @@ public struct AmityPostDetailPage: AmityPageView {
                                                 
                                                 self.host.controller?.navigationController?.pushViewController(hostingView, animated: true)
                                             }
+                                        } else if tapContext?.isCommentTap == true {
+                                            commentComposerViewModel.requestFocus()
                                         }
                                     }, pageId: id)
                                     // The post's video plays here by the feed's rules, from where the feed left it.
